@@ -2,6 +2,10 @@ export type CongestionLevel = '여유' | '보통' | '혼잡';
 
 export type ReportSource = '초기 데이터' | '사용자 제보';
 
+export type RestaurantCategory = '한식' | '중식' | '일식' | '분식' | '양식';
+
+export type RestaurantCategoryFilter = '전체' | RestaurantCategory;
+
 export interface Restaurant {
   restaurantId: string;
   restaurantName: string;

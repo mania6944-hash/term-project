@@ -11,7 +11,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     latitude: 37.5862,
     longitude: 127.0291,
     category: '한식',
-    openingHours: '매일 10:30–21:00',
+    openingHours: '10:30 - 21:00',
     distanceMeters: 120,
   },
   {
@@ -21,7 +21,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     latitude: 37.5867,
     longitude: 127.0298,
     category: '중식',
-    openingHours: '매일 11:00–21:30',
+    openingHours: '11:00 - 21:30',
     distanceMeters: 210,
   },
   {
@@ -31,7 +31,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     latitude: 37.5857,
     longitude: 127.0282,
     category: '일식',
-    openingHours: '매일 11:30–20:30',
+    openingHours: '11:30 - 20:30',
     distanceMeters: 280,
   },
   {
@@ -41,6 +41,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     latitude: 37.5851,
     longitude: 127.0276,
     category: '분식',
+    openingHours: '10:00 - 20:00',
     distanceMeters: 340,
   },
   {
@@ -50,7 +51,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     latitude: 37.5844,
     longitude: 127.0304,
     category: '양식',
-    openingHours: '매일 11:00–22:00',
+    openingHours: '11:00 - 22:00',
     distanceMeters: 410,
   },
   {
@@ -60,7 +61,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     latitude: 37.5838,
     longitude: 127.0311,
     category: '한식',
-    openingHours: '평일 10:00–20:00',
+    openingHours: '10:00 - 20:00',
     distanceMeters: 520,
   },
   {
@@ -70,7 +71,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     latitude: 37.5873,
     longitude: 127.0309,
     category: '중식',
-    openingHours: '매일 11:00–21:00',
+    openingHours: '11:00 - 21:00',
     distanceMeters: 590,
   },
   {
@@ -80,7 +81,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     latitude: 37.5878,
     longitude: 127.0279,
     category: '일식',
-    openingHours: '매일 11:00–20:30',
+    openingHours: '11:00 - 20:30',
     distanceMeters: 670,
   },
   {
@@ -90,6 +91,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     latitude: 37.5884,
     longitude: 127.0288,
     category: '일식',
+    openingHours: '11:30 - 21:00',
     distanceMeters: 760,
   },
 ];

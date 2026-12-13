@@ -2,8 +2,17 @@ import { useMemo, useState } from 'react';
 import { SEED_REPORTS, SEED_RESTAURANTS } from './data/seedRestaurants';
 import ReportForm, { type NewCongestionReport } from './components/ReportForm';
 import RestaurantList from './components/RestaurantList';
-import type { CongestionReport } from './types/restaurant';
-import { loadCongestionReports, saveCongestionReports } from './utils/storage';
+import type {
+  CongestionReport,
+  FavoriteItem,
+  RestaurantCategoryFilter,
+} from './types/restaurant';
+import {
+  loadCongestionReports,
+  loadFavorites,
+  saveCongestionReports,
+  saveFavorites,
+} from './utils/storage';
 import {
   mergeRestaurantReports,
   sortRestaurants,
@@ -13,13 +22,30 @@ import {
 const createReportId = (): string =>
   `report-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
 
+const createFavoriteId = (): string =>
+  `favorite-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
+
+const CATEGORY_FILTERS: RestaurantCategoryFilter[] = [
+  '전체',
+  '한식',
+  '중식',
+  '일식',
+  '분식',
+  '양식',
+];
+
 export default function App() {
   const [reports, setReports] = useState<CongestionReport[]>(() => [
     ...SEED_REPORTS,
     ...loadCongestionReports(),
   ]);
+  const [favorites, setFavorites] = useState<FavoriteItem[]>(loadFavorites);
   const [sortBy, setSortBy] = useState<RestaurantSortOption>('waitingAsc');
+  const [selectedCategory, setSelectedCategory] =
+    useState<RestaurantCategoryFilter>('전체');
+  const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [notice, setNotice] = useState('');
+  const [favoriteStorageError, setFavoriteStorageError] = useState('');
 
   const restaurants = useMemo(
     () =>
@@ -29,6 +55,43 @@ export default function App() {
       ),
     [reports, sortBy],
   );
+
+  const filteredRestaurants = useMemo(() => {
+    const favoriteRestaurantIds = new Set(
+      favorites.map((favorite) => favorite.restaurantId),
+    );
+
+    return restaurants.filter(
+      (restaurant) =>
+        (selectedCategory === '전체' ||
+          restaurant.category === selectedCategory) &&
+        (!favoritesOnly ||
+          favoriteRestaurantIds.has(restaurant.restaurantId)),
+    );
+  }, [favorites, favoritesOnly, restaurants, selectedCategory]);
+
+  const handleToggleFavorite = (restaurantId: string) => {
+    const isFavorite = favorites.some(
+      (favorite) => favorite.restaurantId === restaurantId,
+    );
+    const updatedFavorites = isFavorite
+      ? favorites.filter((favorite) => favorite.restaurantId !== restaurantId)
+      : [
+          ...favorites,
+          {
+            favoriteId: createFavoriteId(),
+            restaurantId,
+            createdAt: new Date().toISOString(),
+          },
+        ];
+
+    setFavorites(updatedFavorites);
+    setFavoriteStorageError(
+      saveFavorites(updatedFavorites)
+        ? ''
+        : '즐겨찾기가 화면에는 반영됐지만 브라우저 저장에 실패했어요.',
+    );
+  };
 
   const handleReportSubmit = (newReport: NewCongestionReport) => {
     const report: CongestionReport = {
@@ -104,7 +167,7 @@ export default function App() {
                   현재 대기 상황을 확인해 보세요.
                 </p>
               </div>
-              <div className="sort-control" aria-label="식당 정렬 방식">
+              <div className="sort-control" role="group" aria-label="식당 정렬 방식">
                 <button
                   type="button"
                   className={sortBy === 'waitingAsc' ? 'active' : ''}
@@ -124,7 +187,47 @@ export default function App() {
               </div>
             </div>
 
-            <RestaurantList restaurants={restaurants} />
+            <div className="filter-toolbar">
+              <div
+                className="category-filter"
+                role="group"
+                aria-label="음식 종류 필터"
+              >
+                {CATEGORY_FILTERS.map((category) => (
+                  <button
+                    key={category}
+                    type="button"
+                    className={
+                      selectedCategory === category ? 'active' : undefined
+                    }
+                    aria-pressed={selectedCategory === category}
+                    onClick={() => setSelectedCategory(category)}
+                  >
+                    {category}
+                  </button>
+                ))}
+              </div>
+              <button
+                type="button"
+                className={`favorites-filter${favoritesOnly ? ' active' : ''}`}
+                aria-pressed={favoritesOnly}
+                onClick={() => setFavoritesOnly((value) => !value)}
+              >
+                <span aria-hidden="true">{favoritesOnly ? '★' : '☆'}</span>
+                즐겨찾기만 보기
+              </button>
+            </div>
+            {favoriteStorageError && (
+              <p className="favorite-storage-error" role="status">
+                {favoriteStorageError}
+              </p>
+            )}
+
+            <RestaurantList
+              restaurants={filteredRestaurants}
+              favorites={favorites}
+              onToggleFavorite={handleToggleFavorite}
+            />
           </section>
 
           <aside className="report-panel" aria-labelledby="report-title">
