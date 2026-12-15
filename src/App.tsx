@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { SEED_REPORTS, SEED_RESTAURANTS } from './data/seedRestaurants';
 import ReportForm, { type NewCongestionReport } from './components/ReportForm';
 import RestaurantList from './components/RestaurantList';
@@ -46,14 +46,23 @@ export default function App() {
   const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [notice, setNotice] = useState('');
   const [favoriteStorageError, setFavoriteStorageError] = useState('');
+  const [currentTimestamp, setCurrentTimestamp] = useState(() => Date.now());
+
+  useEffect(() => {
+    const intervalId = window.setInterval(
+      () => setCurrentTimestamp(Date.now()),
+      60_000,
+    );
+    return () => window.clearInterval(intervalId);
+  }, []);
 
   const restaurants = useMemo(
     () =>
       sortRestaurants(
-        mergeRestaurantReports(SEED_RESTAURANTS, reports),
+        mergeRestaurantReports(SEED_RESTAURANTS, reports, currentTimestamp),
         sortBy,
       ),
-    [reports, sortBy],
+    [currentTimestamp, reports, sortBy],
   );
 
   const filteredRestaurants = useMemo(() => {
@@ -106,6 +115,7 @@ export default function App() {
     );
 
     setReports(updatedReports);
+    setCurrentTimestamp(Date.now());
     const saved = saveCongestionReports(userReports);
     setNotice(
       saved

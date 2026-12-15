@@ -108,9 +108,9 @@ export const SEED_REPORTS: CongestionReport[] = [
   {
     reportId: 'seed-report-02',
     restaurantId: 'seed-restaurant-01',
-    congestionLevel: '혼잡',
+    congestionLevel: '보통',
     waitingTime: 15,
-    reportDate: minutesAgo(32),
+    reportDate: minutesAgo(12),
     reportSource: '초기 데이터',
   },
   {
@@ -124,9 +124,9 @@ export const SEED_REPORTS: CongestionReport[] = [
   {
     reportId: 'seed-report-04',
     restaurantId: 'seed-restaurant-02',
-    congestionLevel: '보통',
+    congestionLevel: '혼잡',
     waitingTime: 12,
-    reportDate: minutesAgo(27),
+    reportDate: minutesAgo(14),
     reportSource: '초기 데이터',
   },
   {
@@ -156,9 +156,9 @@ export const SEED_REPORTS: CongestionReport[] = [
   {
     reportId: 'seed-report-08',
     restaurantId: 'seed-restaurant-04',
-    congestionLevel: '여유',
+    congestionLevel: '보통',
     waitingTime: 0,
-    reportDate: minutesAgo(36),
+    reportDate: minutesAgo(16),
     reportSource: '초기 데이터',
   },
   {
@@ -220,9 +220,9 @@ export const SEED_REPORTS: CongestionReport[] = [
   {
     reportId: 'seed-report-16',
     restaurantId: 'seed-restaurant-08',
-    congestionLevel: '여유',
+    congestionLevel: '보통',
     waitingTime: 0,
-    reportDate: minutesAgo(39),
+    reportDate: minutesAgo(15),
     reportSource: '초기 데이터',
   },
   {
@@ -230,7 +230,7 @@ export const SEED_REPORTS: CongestionReport[] = [
     restaurantId: 'seed-restaurant-09',
     congestionLevel: '혼잡',
     waitingTime: 13,
-    reportDate: minutesAgo(9),
+    reportDate: minutesAgo(25),
     reportSource: '초기 데이터',
   },
   {

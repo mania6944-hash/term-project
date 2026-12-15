@@ -26,6 +26,11 @@ export interface CongestionReport {
   reportSource: ReportSource;
 }
 
+export interface RestaurantReportConsensus {
+  consensusCongestionLevel: CongestionLevel | null;
+  consensusCount: number;
+}
+
 export interface FavoriteItem {
   favoriteId: string;
   restaurantId: string;

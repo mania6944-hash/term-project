@@ -2,16 +2,20 @@ import type {
   CongestionLevel,
   CongestionReport,
   Restaurant,
+  RestaurantReportConsensus,
 } from '../types/restaurant';
 
 export type RestaurantSortOption = 'waitingAsc' | 'distanceAsc';
 
-export interface RestaurantWithReportSummary extends Restaurant {
+export interface RestaurantWithReportSummary
+  extends Restaurant, RestaurantReportConsensus {
   latestCongestionLevel: CongestionLevel | null;
   latestWaitingTime: number | null;
   lastReportDate: string | null;
   reportCount: number;
 }
+
+const CONSENSUS_WINDOW_MS = 20 * 60 * 1000;
 
 const getReportTimestamp = (report: CongestionReport): number => {
   const timestamp = Date.parse(report.reportDate);
@@ -21,6 +25,7 @@ const getReportTimestamp = (report: CongestionReport): number => {
 export const mergeRestaurantReports = (
   restaurants: Restaurant[],
   reports: CongestionReport[],
+  now: number = Date.now(),
 ): RestaurantWithReportSummary[] =>
   restaurants.map((restaurant) => {
     const restaurantReports = reports.filter(
@@ -35,6 +40,38 @@ export const mergeRestaurantReports = (
       return latest;
     }, undefined);
 
+    const recentReports = restaurantReports.filter((report) => {
+      const timestamp = getReportTimestamp(report);
+      return timestamp >= now - CONSENSUS_WINDOW_MS && timestamp <= now;
+    });
+    const consensusCounts = new Map<CongestionLevel, number>();
+    for (const report of recentReports) {
+      consensusCounts.set(
+        report.congestionLevel,
+        (consensusCounts.get(report.congestionLevel) ?? 0) + 1,
+      );
+    }
+
+    const highestConsensusCount = Math.max(0, ...consensusCounts.values());
+    const consensusCongestionLevel =
+      highestConsensusCount === 0
+        ? null
+        : recentReports
+            .filter(
+              (report) =>
+                consensusCounts.get(report.congestionLevel) ===
+                highestConsensusCount,
+            )
+            .reduce<CongestionReport | undefined>((latest, report) => {
+              if (
+                !latest ||
+                getReportTimestamp(report) > getReportTimestamp(latest)
+              ) {
+                return report;
+              }
+              return latest;
+            }, undefined)?.congestionLevel ?? null;
+
     return {
       ...restaurant,
       latestCongestionLevel: latestReport?.congestionLevel ?? null,
@@ -44,6 +81,8 @@ export const mergeRestaurantReports = (
           : null,
       lastReportDate: latestReport?.reportDate ?? null,
       reportCount: restaurantReports.length,
+      consensusCongestionLevel,
+      consensusCount: highestConsensusCount,
     };
   });
 

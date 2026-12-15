@@ -120,6 +120,23 @@ export default function RestaurantList({
               </div>
             </div>
 
+            <div
+              className={`consensus-indicator${
+                restaurant.consensusCount > 0 ? ' has-consensus' : ''
+              }`}
+              aria-live="polite"
+            >
+              <span className="consensus-indicator-dot" aria-hidden="true" />
+              <span>
+                {restaurant.consensusCount > 0
+                  ? `최근 20분 내 ${restaurant.consensusCount}명 제보 일치`
+                  : '최근 20분 제보 없음'}
+              </span>
+              {restaurant.consensusCongestionLevel && (
+                <strong>{restaurant.consensusCongestionLevel}</strong>
+              )}
+            </div>
+
             <div className="restaurant-card-footer">
               <span>
                 마지막 제보 <time>{formatReportTime(restaurant.lastReportDate)}</time>
