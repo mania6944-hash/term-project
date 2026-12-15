@@ -14,6 +14,7 @@ export interface Restaurant {
   longitude: number;
   category: string;
   openingHours?: string;
+  menus?: { name: string; price: number; isSignature?: boolean }[];
   distanceMeters: number;
 }
 

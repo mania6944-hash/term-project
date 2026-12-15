@@ -29,6 +29,9 @@ export default function RestaurantList({
   onToggleFavorite,
 }: RestaurantListProps) {
   const [currentTime, setCurrentTime] = useState(() => new Date());
+  const [expandedMenuIds, setExpandedMenuIds] = useState<Set<string>>(
+    () => new Set(),
+  );
 
   useEffect(() => {
     const intervalId = window.setInterval(
@@ -37,6 +40,18 @@ export default function RestaurantList({
     );
     return () => window.clearInterval(intervalId);
   }, []);
+
+  const toggleMenuPreview = (restaurantId: string) => {
+    setExpandedMenuIds((currentIds) => {
+      const nextIds = new Set(currentIds);
+      if (nextIds.has(restaurantId)) {
+        nextIds.delete(restaurantId);
+      } else {
+        nextIds.add(restaurantId);
+      }
+      return nextIds;
+    });
+  };
 
   if (restaurants.length === 0) {
     return (
@@ -66,6 +81,8 @@ export default function RestaurantList({
         const businessStatus = restaurant.openingHours
           ? getBusinessStatus(restaurant.openingHours, currentTime)
           : '영업종료';
+        const isMenuExpanded = expandedMenuIds.has(restaurant.restaurantId);
+        const menuListId = `restaurant-menu-${restaurant.restaurantId}`;
 
         return (
           <li className="restaurant-card" key={restaurant.restaurantId}>
@@ -143,6 +160,43 @@ export default function RestaurantList({
               </span>
               <span>{restaurant.reportCount}건 제보</span>
             </div>
+
+            {restaurant.menus && restaurant.menus.length > 0 && (
+              <div className="menu-preview">
+                <button
+                  type="button"
+                  className="menu-preview-toggle"
+                  aria-expanded={isMenuExpanded}
+                  aria-controls={menuListId}
+                  onClick={() => toggleMenuPreview(restaurant.restaurantId)}
+                >
+                  <span>{isMenuExpanded ? '−' : '+'}</span>
+                  {isMenuExpanded ? '메뉴 접기' : '메뉴 미리보기'}
+                </button>
+                <ul
+                  className="menu-preview-list"
+                  id={menuListId}
+                  hidden={!isMenuExpanded}
+                >
+                  {restaurant.menus.map((menu) => (
+                    <li
+                      className="menu-preview-item"
+                      key={`${restaurant.restaurantId}-${menu.name}`}
+                    >
+                      <span className="menu-name">
+                        {menu.name}
+                        {menu.isSignature && (
+                          <span className="signature-badge">대표</span>
+                        )}
+                      </span>
+                      <strong className="menu-price">
+                        {menu.price.toLocaleString('ko-KR')}원
+                      </strong>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </li>
         );
       })}

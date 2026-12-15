@@ -12,6 +12,12 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     longitude: 127.0291,
     category: '한식',
     openingHours: '10:30 - 21:00',
+    menus: [
+      { name: '돼지고기 김치찌개', price: 8500, isSignature: true },
+      { name: '참치 김치찌개', price: 9000 },
+      { name: '부대 김치찌개', price: 9500 },
+      { name: '계란말이', price: 7500 },
+    ],
     distanceMeters: 120,
   },
   {
@@ -22,6 +28,12 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     longitude: 127.0298,
     category: '중식',
     openingHours: '11:00 - 21:30',
+    menus: [
+      { name: '소고기 마라탕', price: 9500, isSignature: true },
+      { name: '마라샹궈', price: 11000 },
+      { name: '꿔바로우', price: 10000 },
+      { name: '계란볶음밥', price: 8000 },
+    ],
     distanceMeters: 210,
   },
   {
@@ -32,6 +44,12 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     longitude: 127.0282,
     category: '일식',
     openingHours: '11:30 - 20:30',
+    menus: [
+      { name: '오늘의 모둠초밥', price: 11000, isSignature: true },
+      { name: '연어초밥', price: 10000 },
+      { name: '새우튀김 우동', price: 8500 },
+      { name: '미니 우동 세트', price: 9500 },
+    ],
     distanceMeters: 280,
   },
   {
@@ -42,6 +60,12 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     longitude: 127.0276,
     category: '분식',
     openingHours: '10:00 - 20:00',
+    menus: [
+      { name: '라볶이', price: 8000, isSignature: true },
+      { name: '참치김밥 세트', price: 7500 },
+      { name: '떡볶이·튀김 세트', price: 8500 },
+      { name: '모둠 분식 세트', price: 10000 },
+    ],
     distanceMeters: 340,
   },
   {
@@ -52,6 +76,12 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     longitude: 127.0304,
     category: '양식',
     openingHours: '11:00 - 22:00',
+    menus: [
+      { name: '새우 크림 파스타', price: 10500, isSignature: true },
+      { name: '토마토 파스타', price: 9500 },
+      { name: '베이컨 알리오 올리오', price: 10000 },
+      { name: '마르게리타 피자', price: 11000 },
+    ],
     distanceMeters: 410,
   },
   {
@@ -62,6 +92,12 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     longitude: 127.0311,
     category: '한식',
     openingHours: '10:00 - 20:00',
+    menus: [
+      { name: '제육볶음 백반', price: 9000, isSignature: true },
+      { name: '고등어구이 백반', price: 9500 },
+      { name: '순두부찌개', price: 8500 },
+      { name: '된장찌개', price: 8000 },
+    ],
     distanceMeters: 520,
   },
   {
@@ -72,6 +108,12 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     longitude: 127.0309,
     category: '중식',
     openingHours: '11:00 - 21:00',
+    menus: [
+      { name: '짜장면', price: 7500, isSignature: true },
+      { name: '짬뽕', price: 9000 },
+      { name: '군만두', price: 7000 },
+      { name: '탕수육 소', price: 11000 },
+    ],
     distanceMeters: 590,
   },
   {
@@ -82,6 +124,12 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     longitude: 127.0279,
     category: '일식',
     openingHours: '11:00 - 20:30',
+    menus: [
+      { name: '유부 우동', price: 8000, isSignature: true },
+      { name: '붓카케 우동', price: 8500 },
+      { name: '새우튀김 우동', price: 9500 },
+      { name: '미니 돈까스 우동 세트', price: 11000 },
+    ],
     distanceMeters: 670,
   },
   {
@@ -92,6 +140,12 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     longitude: 127.0288,
     category: '일식',
     openingHours: '11:30 - 21:00',
+    menus: [
+      { name: '등심 돈까스', price: 9500, isSignature: true },
+      { name: '치즈 돈까스', price: 10500 },
+      { name: '안심 돈까스', price: 10000 },
+      { name: '카레 돈까스', price: 11000 },
+    ],
     distanceMeters: 760,
   },
 ];
